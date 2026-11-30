@@ -2,7 +2,6 @@ package msbuild
 
 import (
 	"errors"
-	"regexp"
 	"strings"
 	"testing"
 )
@@ -116,24 +115,6 @@ func TestSetPropertyRefusesCharactersXMLCannotCarry(t *testing.T) {
 	if _, err := SetProperty(project, "Version", "a\tb\nc"); err != nil {
 		t.Error(err)
 	}
-}
-
-func FuzzSetPropertyParses(f *testing.F) {
-	f.Add("Version", "2.0;x")
-	f.Add("New", "\x10")
-	f.Fuzz(func(t *testing.T, name, value string) {
-		// Callers pass fixed property names.
-		if !regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_]*$`).MatchString(name) {
-			return
-		}
-		out, err := SetProperty(project, name, value)
-		if err != nil {
-			return
-		}
-		if _, err := Parse(out); err != nil {
-			t.Fatalf("SetProperty(%q, %q) wrote a file that does not parse: %v", name, value, err)
-		}
-	})
 }
 
 func TestAttributesAndItemsRefuseCharactersXMLCannotCarry(t *testing.T) {

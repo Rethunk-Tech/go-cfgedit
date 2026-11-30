@@ -30,6 +30,8 @@ func FuzzParse(f *testing.F) {
 
 func FuzzSetProperty(f *testing.F) {
 	f.Add(project, "Version", "2.0")
+	f.Add(project, "Version", "2.0;x")
+	f.Add(project, "New", "\x10")
 	f.Add(`<Project><PropertyGroup><A>1</A></PropertyGroup></Project>`, "A", "2")
 	f.Add(`<?xml version="1.0"?><Project Sdk="Microsoft.NET.Sdk"></Project>`, "Version", "1")
 	f.Fuzz(func(t *testing.T, text, name, value string) {
