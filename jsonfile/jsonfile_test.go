@@ -73,6 +73,8 @@ func TestParseRefusesTrailingData(t *testing.T) {
 	}
 }
 
+var badPaths = []string{"", ".", "a..b", "a. .b"}
+
 func TestSplitPathKeepsADottedKeyWhole(t *testing.T) {
 	t.Parallel()
 	parts, err := SplitPath(` Keys.Open\.Menu `)
@@ -86,7 +88,7 @@ func TestSplitPathKeepsADottedKeyWhole(t *testing.T) {
 	if err != nil || !slices.Equal(parts, []string{`a\b`}) {
 		t.Fatalf("parts = %q %v", parts, err)
 	}
-	for _, field := range []string{"", ".", "a..b", "a. .b"} {
+	for _, field := range badPaths {
 		if _, err := SplitPath(field); !errors.Is(err, ErrBadPath) {
 			t.Errorf("%q: %v, want ErrBadPath", field, err)
 		}

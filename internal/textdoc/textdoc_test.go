@@ -2,8 +2,12 @@ package textdoc
 
 import "testing"
 
+var splitInputs = []string{"", "a", "a\n", "a\r\nb\nc", "\xef\xbb\xbfa\r\n\r\n", "\r\n", "a\r\r\n", "a\r", "a\nb\r"}
+
+var splitCRInputs = []string{"", "a\rb", "a\r\r\n", "\r\r", "a\n\rb"}
+
 func TestSplitJoinRoundTripsEveryEnding(t *testing.T) {
-	for _, in := range []string{"", "a", "a\n", "a\r\nb\nc", "\xef\xbb\xbfa\r\n\r\n", "\r\n", "a\r\r\n", "a\r", "a\nb\r"} {
+	for _, in := range splitInputs {
 		if got := Split(in).Join(); got != in {
 			t.Errorf("%q came back as %q", in, got)
 		}
@@ -26,7 +30,7 @@ func TestSplitCRBreaksAtALoneCR(t *testing.T) {
 	if d.EOLs[0] != "\r" || d.EOLs[1] != "\r\n" || d.EOLs[2] != "\r" {
 		t.Fatalf("eols = %q", d.EOLs)
 	}
-	for _, in := range []string{"", "a\rb", "a\r\r\n", "\r\r", "a\n\rb"} {
+	for _, in := range splitCRInputs {
 		if got := SplitCR(in).Join(); got != in {
 			t.Errorf("%q came back as %q", in, got)
 		}

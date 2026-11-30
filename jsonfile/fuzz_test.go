@@ -56,10 +56,9 @@ func FuzzSet(f *testing.F) {
 func FuzzSplitPath(f *testing.F) {
 	f.Add(` Keys.Open\.Menu `)
 	f.Add(`a\\b`)
-	f.Add("")
-	f.Add(".")
-	f.Add("a..b")
-	f.Add("a. .b")
+	for _, field := range badPaths {
+		f.Add(field)
+	}
 	f.Fuzz(func(t *testing.T, field string) {
 		if len(field) > 1<<16 {
 			t.Skip()

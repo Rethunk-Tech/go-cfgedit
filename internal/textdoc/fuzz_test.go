@@ -6,7 +6,7 @@ import (
 )
 
 func FuzzSplit(f *testing.F) {
-	for _, s := range []string{"", "a", "a\n", "a\r\nb\nc", "\xef\xbb\xbfa\r\n\r\n", "\r\n", "a\r\r\n", "a\r", "a\nb\r"} {
+	for _, s := range splitInputs {
 		f.Add(s)
 	}
 	f.Fuzz(func(t *testing.T, text string) {
@@ -18,9 +18,11 @@ func FuzzSplit(f *testing.F) {
 }
 
 func FuzzSplitCR(f *testing.F) {
-	for _, s := range []string{"", "a\rb", "a\r\r\n", "\r\r", "a\n\rb", "a\rb\r\nc\r", "\xef\xbb\xbfa\r\n"} {
+	for _, s := range splitCRInputs {
 		f.Add(s)
 	}
+	f.Add("a\rb\r\nc\r")
+	f.Add("\xef\xbb\xbfa\r\n")
 	f.Fuzz(func(t *testing.T, text string) {
 		if len(text) > 1<<16 {
 			t.Skip()
