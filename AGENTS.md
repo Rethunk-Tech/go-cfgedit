@@ -4,11 +4,6 @@ Package `cfgedit` edits one setting of a BepInEx `.cfg` or a MelonLoader `MelonP
 the same for INI, `cfgedit/msbuild` for MSBuild project files, and `cfgedit/jsonfile` for JSON config files. Applications that let a person change a game's or plugin's config import it; it imports no consumer
 package and does no file I/O.
 
-## Gate
-
-`gate` is the command. Each override in `.gate.toml` is there because a runner
-cannot resolve that check from PATH.
-
 ## Shape
 
 - Text in, text out. No function opens a file, so permissions and atomic replacement stay with the caller.
