@@ -6,6 +6,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"sync/atomic"
 
 	"github.com/BurntSushi/toml"
 
@@ -219,8 +220,12 @@ func arrayEnd(lines []string, i int, value string) int {
 	return i
 }
 
+// bracketDepthCalls counts line scans, so a test can bound the parser's work without timing it.
+var bracketDepthCalls atomic.Int64
+
 // bracketDepth is how many more brackets a line opens than it closes, outside strings and comments.
 func bracketDepth(line string) int {
+	bracketDepthCalls.Add(1)
 	value, _ := splitInline(strings.TrimSpace(line))
 	var quote rune
 	depth := 0

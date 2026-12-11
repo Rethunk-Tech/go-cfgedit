@@ -3,16 +3,16 @@ package cfgedit
 import (
 	"strings"
 	"testing"
-	"time"
 )
 
-// A file of unclosed arrays must parse in linear time, not rescan to the end from every line.
+// A file of unclosed arrays must parse in linear work, not rescan to the end from every line.
 func TestParseMelonUnclosedArraysLinear(t *testing.T) {
-	text := strings.Repeat("k=[\n", 40000)
-	start := time.Now()
+	const lines = 2000
+	text := strings.Repeat("k=[\n", lines)
+	before := bracketDepthCalls.Load()
 	ParseMelon(text)
-	if d := time.Since(start); d > 2*time.Second {
-		t.Fatalf("ParseMelon took %v on 160 KB of unclosed arrays", d)
+	if scans := bracketDepthCalls.Load() - before; scans > 3*lines {
+		t.Fatalf("ParseMelon scanned %d lines for %d unclosed arrays, want at most %d", scans, lines, 3*lines)
 	}
 }
 
