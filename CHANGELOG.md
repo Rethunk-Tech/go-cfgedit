@@ -6,6 +6,8 @@ Notable changes to `go-cfgedit`. The format follows
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-15
+
 ### Changed
 
 - Requires `go-lenientjson` v0.2.1.
