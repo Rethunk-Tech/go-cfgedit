@@ -6,6 +6,10 @@ Notable changes to `go-cfgedit`. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Requires `go-lenientjson` v0.2.1.
+
 ### Fixed
 
 - The `jsonfile` fuzz test bounded a written key at one byte per input byte, but a control character escapes to six, so a long key of them failed the test. The bound now allows the escaping; `Set` itself was right.
