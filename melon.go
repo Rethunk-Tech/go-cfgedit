@@ -8,7 +8,7 @@ import (
 	"strings"
 	"sync/atomic"
 
-	"github.com/BurntSushi/toml"
+	"github.com/pelletier/go-toml/v2"
 
 	"github.com/Rethunk-Tech/go-cfgedit/internal/textdoc"
 )
@@ -355,7 +355,7 @@ func tomlString(value string) string {
 
 func parsesAsTOML(lines []string) bool {
 	var sink map[string]any
-	_, err := toml.Decode(strings.Join(lines, "\n"), &sink)
+	err := toml.Unmarshal([]byte(strings.Join(lines, "\n")), &sink)
 	return err == nil
 }
 

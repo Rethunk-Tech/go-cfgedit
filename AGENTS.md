@@ -14,7 +14,7 @@ package and does no file I/O.
   `ValueError.Min`/`Max`, never in `Entry.Min`/`Max`, which hold only what the file states.
 - `Problem` strings are wire codes callers switch on; changing one breaks them. Every `switch` over `Type` or `Problem`
   lists every constant (the `exhaustive` lint has no default-covers-all).
-- `Melon.Set` re-parses the whole file with `BurntSushi/toml` as a validator only; it never writes. One unparsable line
+- `Melon.Set` re-parses the whole file with `pelletier/go-toml/v2` as a validator only; it never writes. One unparsable line
   makes MelonLoader run on defaults with saving disabled.
 - An unclassified Melon value (inline table, date, hex integer) is `TypeRaw`, editable as typed rather than read-only,
   because MelonLoader reads it. `Set` refuses it empty or when it would break the file.
